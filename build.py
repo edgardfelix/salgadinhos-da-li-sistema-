@@ -216,6 +216,82 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);fon
 .nav nav{display:none}.fc1{left:2px}.fc2{right:2px}.agenda{grid-template-columns:1fr 1fr}.calcCtl{grid-template-columns:1fr}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr 1fr}
 #chat{height:390px}.hero{padding-top:38px}section{padding:42px 0}}
+
+/* === Revisao mobile + animacoes estrategicas (28/12) === */
+img,table{max-width:100%}
+section,.panel,.phone{scroll-margin-top:84px}
+.btn:active,.quick button:active,.slot:active,.stepper button:active{transform:scale(.97)}
+.card img{transition:transform .6s ease}.card:hover img{transform:scale(1.06)}
+.panel.updated{animation:panelGlow 1.5s ease}
+@keyframes panelGlow{0%{box-shadow:0 0 0 2px rgba(255,179,71,.85),0 24px 60px rgba(242,109,33,.45)}100%{box-shadow:0 0 0 0 transparent}}
+.reveal.in .step,.reveal.in .realItem{animation:chainUp .7s both}
+.reveal.in .step:nth-child(2),.reveal.in .realItem:nth-child(2){animation-delay:.08s}
+.reveal.in .step:nth-child(3),.reveal.in .realItem:nth-child(3){animation-delay:.16s}
+.reveal.in .step:nth-child(4),.reveal.in .realItem:nth-child(4){animation-delay:.24s}
+.reveal.in .step:nth-child(5),.reveal.in .realItem:nth-child(5){animation-delay:.32s}
+.reveal.in .step:nth-child(6),.reveal.in .realItem:nth-child(6){animation-delay:.4s}
+.reveal.in .step:nth-child(7),.reveal.in .realItem:nth-child(7){animation-delay:.48s}
+.reveal.in .step:nth-child(8),.reveal.in .realItem:nth-child(8){animation-delay:.56s}
+@keyframes chainUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.flowTrack{position:relative;margin:34px 0 6px;padding:26px 18px 18px;background:rgba(29,15,6,.5);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.flowTrack h3{font-size:1.05rem;margin-bottom:20px}
+.flowLine{position:relative;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--green),var(--gold),var(--orange),var(--red));margin:0 8px}
+.flowDot{position:absolute;top:50%;left:0;width:18px;height:18px;border-radius:50%;background:#fff3e0;border:4px solid var(--orange);transform:translate(-50%,-50%);box-shadow:0 0 22px rgba(255,179,71,.95);animation:flowTravel 9s ease-in-out infinite}
+@keyframes flowTravel{0%{left:1%}12%{left:14%}25%{left:28%}37%{left:42%}50%{left:56%}62%{left:70%}75%{left:84%}88%,100%{left:99%}}
+.flowNodes{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:16px;font-family:Arial,sans-serif;text-align:center}
+.flowNode{font-size:.72rem;color:var(--mut);line-height:1.3;padding:8px 2px;border-radius:10px;animation:nodePulse 9s ease-in-out infinite}
+.flowNode b{display:block;color:var(--cream);font-size:.78rem;margin-bottom:2px}
+.flowNode:nth-child(2){animation-delay:1.1s}.flowNode:nth-child(3){animation-delay:2.2s}.flowNode:nth-child(4){animation-delay:3.3s}
+.flowNode:nth-child(5){animation-delay:4.4s}.flowNode:nth-child(6){animation-delay:5.5s}.flowNode:nth-child(7){animation-delay:6.6s}.flowNode:nth-child(8){animation-delay:7.7s}
+@keyframes nodePulse{0%,18%,100%{background:transparent;transform:none}6%{background:rgba(255,179,71,.2);transform:translateY(-4px)}}
+.realGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px}
+.realItem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.realItem h3{font-size:1.08rem;margin-bottom:8px}.realItem p{color:var(--mut);line-height:1.62;font-size:.97rem}
+.realItem .n{font-family:Arial,sans-serif;font-weight:800;color:var(--orange);font-size:.82rem;letter-spacing:.13em;text-transform:uppercase}
+.realCols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:20px}
+.realNote{margin-top:20px;padding:20px;border:1px solid rgba(255,179,71,.55);border-radius:16px;background:rgba(255,179,71,.09);line-height:1.65;color:var(--cream)}
+@media(max-width:760px){
+ .wrap{padding:0 14px}
+ .nav{gap:8px;padding:8px 0;flex-wrap:nowrap}
+ .nav img.logo{height:38px;width:52px;flex:none}
+ #soundBtn{padding:8px 9px;font-size:.78rem;white-space:nowrap;min-height:40px}
+ .nav .btn.small{margin-left:auto;padding:10px 12px;font-size:.82rem;white-space:nowrap;min-height:40px}
+ .hero{padding:28px 0 18px;gap:24px}
+ .eyebrow{font-size:.7rem;letter-spacing:.13em;line-height:1.5}
+ h1{font-size:clamp(2rem,10.5vw,2.65rem);line-height:1.08;margin:12px 0}
+ .lead{font-size:1rem;line-height:1.58}
+ .heroBtns{gap:10px;margin:20px 0}.heroBtns .btn{flex:1 1 100%;text-align:center;padding:15px 18px;min-height:52px}
+ .heroNote{font-size:.88rem;line-height:1.55}
+ .dash{padding:13px;border-radius:18px}.dash img.main{height:175px}
+ .dashTop{font-size:.76rem;gap:8px}.kpis{gap:7px}.kpi{padding:9px 7px}.kpi b{font-size:1.12rem}.kpi span{font-size:.68rem;line-height:1.3;display:block}
+ .floatCard{position:static;margin-top:10px;animation:none;font-size:.84rem}
+ .marquee{margin:24px 0 0;padding:11px 0}
+ section{padding:38px 0}h2{font-size:clamp(1.62rem,7.6vw,2.1rem)}.sub{font-size:.98rem;line-height:1.6}
+ .steps,.cards,.integ,.realGrid,.realCols{grid-template-columns:1fr;gap:12px;margin-top:22px}
+ .flowNodes{grid-template-columns:repeat(4,1fr);gap:4px}.flowNode{font-size:.66rem}.flowNode b{font-size:.7rem}
+ .panel{padding:15px;border-radius:16px}.panel h3{font-size:1.12rem}
+ .demoBar{gap:10px}.demoBar .btn{flex:1 1 100%;text-align:center;min-height:50px}#demoStatus{flex:1 1 100%}
+ .simGrid{gap:16px;margin-top:22px}.phone{border-radius:20px}#chat{height:370px;padding:13px 10px}
+ .msg{max-width:90%;font-size:.9rem}.quick button{min-height:42px;padding:9px 11px}
+ .chatInput input{min-width:0;font-size:16px}.chatInput button{min-height:46px;padding:0 14px}
+ .calcRow{flex-wrap:wrap;gap:10px}.calcRow img{width:46px;height:46px}
+ .calcRow .info{flex:1 1 calc(100% - 60px);min-width:0}
+ .stepper{margin-left:56px}.stepper button{width:40px;height:40px}
+ .price{min-width:0;margin-left:auto}
+ .calcCtl{gap:10px}.calcCtl select{min-height:48px;font-size:16px}
+ .agenda{grid-template-columns:1fr 1fr;gap:9px}.day{padding:10px}.slot{min-height:42px;padding:9px 3px}
+ .grid2{gap:16px;margin-top:16px}
+ table{font-size:.72rem;table-layout:fixed}th,td{padding:7px 4px;overflow-wrap:break-word}th{letter-spacing:0;font-size:.66rem}th:nth-child(1){width:25%}th:nth-child(2){width:19%}th:nth-child(3){width:22%}th:nth-child(4){width:14%}th:nth-child(5){width:20%}td:nth-child(4){white-space:nowrap}.badge{font-size:.62rem;padding:3px 5px;white-space:normal;line-height:1.3}
+ .folha{padding:14px;overflow-wrap:anywhere}.folha .fh{flex-wrap:wrap;gap:8px}
+ .calEv{gap:10px;flex-wrap:wrap}.calEv .when{min-width:66px}.calEv .btn{flex:1 1 100%;min-height:46px}
+ .prodRow{flex-wrap:wrap;gap:8px}.prodRow b{min-width:0;flex:1 1 60%}.prodRow .bar{order:3;flex:1 1 100%}
+ .client{gap:10px}.avatar{width:40px;height:40px}
+ .card img{height:185px}.card .cb{padding:15px}
+ .bigPrice{font-size:2.45rem}.cta{padding:42px 16px;margin-bottom:42px}.cta .btn{width:100%;text-align:center;min-height:52px}
+ footer{padding-bottom:30px;line-height:1.6}
+}
+@media(max-width:390px){.agenda{grid-template-columns:1fr 1fr}.kpi span{font-size:.64rem}.nav .btn.small{padding:9px 10px}}
+
 @media print{body>*{display:none}#folhaPanel{display:block!important}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}h1 .w{opacity:1;transform:none}}
 </style></head><body>
@@ -223,7 +299,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--mut);fon
 <canvas id="particles"></canvas>
 <header><div class="wrap nav">
 <img class="logo" src="__LOGO__" alt="Logótipo Salgadinhos da Li">
-<nav><a href="#fluxo">O fluxo</a><a href="#sistema">Demonstração</a><a href="#produtos">Produtos</a><a href="#integracoes">Integrações</a><a href="#investimento">Investimento</a></nav>
+<nav><a href="#fluxo">O fluxo</a><a href="#sistema">Demonstração</a><a href="#produtos">Produtos</a><a href="#integracoes">Integrações</a><a href="#sistema-real">Sistema real</a><a href="#investimento">Investimento</a></nav>
 <button id="soundBtn" aria-label="Ativar som da demonstração">Som: desligado</button>
 <a class="btn small" href="#sistema">Ver a funcionar</a>
 </div></header>
@@ -262,6 +338,20 @@ html += r'''
  <h2>Um fluxo só, do primeiro olá ao cliente que volta</h2>
  <p class="sub">Toque em cada passo para ir direto à parte da demonstração. Tudo o que vê abaixo funciona nesta página, com os seus kits e preços reais. Os dados de clientes e encomendas são de demonstração, para mostrar o sistema a trabalhar sem tocar no seu histórico.</p>
  <div class="steps" id="steps"></div>
+ <div class="flowTrack" aria-label="Fluxo animado de uma encomenda">
+  <h3>Veja uma encomenda a atravessar o sistema inteiro</h3>
+  <div class="flowLine"><span class="flowDot"></span></div>
+  <div class="flowNodes">
+   <div class="flowNode"><b>WhatsApp</b>cliente pede</div>
+   <div class="flowNode"><b>Orçamento</b>kits e entrega</div>
+   <div class="flowNode"><b>Agenda</b>horário livre</div>
+   <div class="flowNode"><b>Folha</b>gerada sozinha</div>
+   <div class="flowNode"><b>Sheets + Calendar</b>registado</div>
+   <div class="flowNode"><b>MB Way</b>você confirma</div>
+   <div class="flowNode"><b>Produção</b>quantidades somadas</div>
+   <div class="flowNode"><b>Fidelização</b>cliente volta</div>
+  </div>
+ </div>
 </section>
 
 <section id="sistema">
@@ -363,6 +453,29 @@ html += r'''
  <h2>Liga-se ao que já construiu</h2>
  <p class="sub">O seu site continua a receber clientes, o WhatsApp Business continua a ser o seu número, a planilha e o calendário continuam a ser os seus. O sistema só faz o trabalho repetitivo entre eles.</p>
  <div class="integ" id="integCards"></div>
+</section>
+
+
+<section id="sistema-real" class="reveal">
+ <p class="eyebrow">Sem confusão</p>
+ <h2>Como funciona o sistema real</h2>
+ <p class="sub">Esta página é uma <b>demonstração</b>: serve para ver o fluxo a funcionar antes de decidir. O sistema real não é esta página solta. Na implantação, ligamos a automação ao seu WhatsApp Business, ao site que já tem, à sua folha Google Sheets e ao seu Google Calendar, mantendo o histórico que já construiu. A confirmação das encomendas continua sempre sua.</p>
+ <div class="realGrid">
+  <article class="realItem"><span class="n">1 · WhatsApp automático</span><h3>Atendimento no seu número</h3><p>O funcionário virtual atende no seu WhatsApp Business, apresenta os produtos, monta o pedido e pergunta localidade, dia, hora e nome. Quando uma conversa fugir do padrão, passa para si em vez de inventar respostas.</p></article>
+  <article class="realItem"><span class="n">2 · Orçamentos</span><h3>Cálculo com as suas regras</h3><p>Produtos, kits, quantidades, descontos e taxa de entrega por localidade são calculados com os preços e regras que validar connosco. Se mudar um preço ou uma taxa, ajustamos no plano mensal.</p></article>
+  <article class="realItem"><span class="n">3 · Agenda</span><h3>Só horários realmente livres</h3><p>Antes de prometer, o sistema consulta o seu Google Calendar e a capacidade que definir. Horários ocupados ou dias fechados nunca são oferecidos ao cliente.</p></article>
+  <article class="realItem"><span class="n">4 · Folha de encomenda</span><h3>Documento gerado no fecho</h3><p>Ao fechar, nasce a folha com cliente, itens, quantidades, entrega, total e estado do pagamento, pronta para imprimir ou partilhar com quem produz e entrega.</p></article>
+  <article class="realItem"><span class="n">5 · Sheets e Calendar</span><h3>Registo no que já usa</h3><p>Cada encomenda entra na sua planilha e no seu calendário, nas colunas e eventos combinados consigo. O histórico antigo fica onde está: ligamos ao que existe, não começamos do zero.</p></article>
+  <article class="realItem"><span class="n">6 · MB Way</span><h3>Você confere e confirma</h3><p>O sistema pede e regista o pagamento como pendente. Só depois de ver o valor na conta é que você confirma, com um toque. Nada entra em produção sem a sua confirmação.</p></article>
+  <article class="realItem"><span class="n">7 · Produção</span><h3>Quantidades somadas por produto</h3><p>As encomendas confirmadas somam automaticamente o que é preciso produzir por produto e por dia, para a cozinha trabalhar sem contar pedidos um a um.</p></article>
+  <article class="realItem"><span class="n">8 · Fidelização</span><h3>Histórico a trazer clientes de volta</h3><p>Com o histórico de compras, o sistema sugere quem chamar, quando e com que oferta, por exemplo antes de feriados ou quando abrir uma agenda especial. A mensagem só sai com a sua aprovação.</p></article>
+ </div>
+ <div class="realCols">
+  <article class="realItem"><span class="n">Nesta demonstração</span><h3>O que é simulação</h3><p>Clientes, encomendas, agenda e pagamentos mostrados são dados de exemplo. Os kits a 49,00 €, o pão de queijo a 20,00 € e a entrega desde 5,00 € são reais; preços de mini cheeseburger, mini pizza e donuts, e taxas acima da base, são exemplos ajustáveis.</p></article>
+  <article class="realItem"><span class="n">Na implantação</span><h3>O que ligamos de verdade</h3><p>WhatsApp Business, site atual, Google Sheets, Google Calendar e controlo MB Way, com cardápio, taxas, descontos, horários e capacidade reais. Testamos consigo antes de abrir aos clientes.</p></article>
+  <article class="realItem"><span class="n">Da sua parte</span><h3>O que precisamos que forneça</h3><p>Acesso ou partilha da planilha e do calendário, cardápio completo com preços, taxas por localidade, regras de desconto e sinal, horários, capacidade por dia e logo/fotos em alta. O resto tratamos nós.</p></article>
+ </div>
+ <p class="realNote">Tudo isto está incluído na proposta: <b>349 € de implantação</b>, podendo dividir sem cartão, e <b>49 € por mês</b> com manutenção, suporte e ajustes. Sem custos escondidos e sem prometer nada fora deste plano.</p>
 </section>
 
 <section id="investimento" class="reveal">
@@ -527,7 +640,17 @@ function renderOrders(newN){
  $('#kpiOrders').textContent=state.orders.length;
  $('#kpiProd').textContent=Object.values(prod).reduce((a,b)=>a+b,0);
  $('#kpiWait').textContent=state.orders.filter(o=>o.pay!=='confirmado').length;
+ countKpis(); glowPanels(newN);
 }
+
+function countKpis(){[['#kpiOrders',state.orders.length],['#kpiProd',+$('#kpiProd').textContent||0],['#kpiWait',state.orders.filter(o=>o.pay!=='confirmado').length]].forEach(([sel,target])=>{
+ const el=$(sel);if(!el)return;const from=+el.dataset.v||0;el.dataset.v=target;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches||from===target){el.textContent=target;return;}
+ const t0=performance.now();(function tick(t){const k=Math.min(1,(t-t0)/650);
+  el.textContent=Math.round(from+(target-from)*(1-Math.pow(1-k,3)));
+  if(k<1)requestAnimationFrame(tick);})(t0);});}
+function glowPanels(newN){if(!newN)return;['#panelSheet','#panelCal','#panelProd','#panelClients'].forEach((sel,i)=>{
+ const el=$(sel);if(!el)return;setTimeout(()=>{el.classList.remove('updated');void el.offsetWidth;el.classList.add('updated');},i*180);});}
 function confirmPay(n){const o=state.orders.find(x=>x.n===n);if(!o||o.pay==='confirmado')return;
  o.pay='confirmado';chime(880);renderOrders(n);flash('#panelProd');
  if(state.lastOrder&&state.lastOrder.n===n){$('#folha').innerHTML=folhaHTML(o);
